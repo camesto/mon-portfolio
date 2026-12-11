@@ -1,53 +1,344 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Amestoun Chadi</title>
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chadi Amestoun | Développeur Full-Stack</title>
+  <meta name="description" content="Chadi Amestoun, développeur full-stack junior (Angular, .NET, Laravel, PHP, Java). Recherche un stage ou une alternance, rythme 3 semaines par mois en entreprise." />
+  <meta property="og:title" content="Chadi Amestoun | Développeur Full-Stack" />
+  <meta property="og:description" content="Angular · .NET · Laravel · Java. Deux stages au Ministère de la Justice. Disponible en stage ou alternance." />
+  <meta property="og:image" content="assets/chadi.jpg" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090b'/><text x='50' y='68' font-size='52' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23c8ff3d'>CA</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <nav class="navbar">
-        <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="formation.html">Formation</a></li>
-            <li><a href="competence.html">Compétences</a></li>
-            <li><a href="projet.html">Projets</a></li>
-            <li><a href="passion.html">Passions</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-    <div class="container">
-        <header>
-            <h1>Amestoun Chadi</h1>
-            <p>Développeur en Informatique | Étudiant en BUT Informatique</p>
-        </header>
-        <div class="profile">
-            <img src="images/myphoto.png" alt="Photo de Amestoun Chadi" class="profile-img">
-        </div>
-        <section class="biographie">
-            <h2>À propos de moi</h2>
-            <p>Passionné par l'informatique et le développement web, je suis actuellement en deuxième année de BUT Informatique à l'Université Paris-Saclay. 
-            J'aime résoudre des problèmes complexes, apprendre de nouvelles technologies et collaborer sur des projets innovants. 
-            Mon objectif est de devenir un développeur full-stack compétent, capable de concevoir et de développer des solutions performantes et intuitives.</p>
-        </section>
-        <div class="cv-download">
-          <a href="doc/CV_Francais.pdf" download class="btn-cv">📄 Télécharger mon CV</a>
-          <br><br>
-          <a href="doc/CV_ANGLAIS.pdf" download class="btn-cv">📄 Download my CV (English)</a>
-
-      </div>
-        <div class="social-links">
-            <a href="https://github.com/camesto" target="_blank" class="social-btn">
-                <img src="logo/github-mark-white.png" alt="GitHub" class="icon"> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/chadi-amestoun/" target="_blank" class="social-btn">
-                <img src="logo/LI-In-Bug.png" alt="LinkedIn" class="icon"> LinkedIn
-            </a>
-        </div>
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__name">Chadi Amestoun</span>
+      <span class="loader__count" id="loaderCount">0</span>
     </div>
-    <footer class="footer">
-        <p>&copy; 2025 Amestoun Chadi | Tous droits réservés</p>
-    </footer>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-cursor="Haut">CA<span>.</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">À propos</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projects">Projets</a>
+      <a href="#skills">Stack</a>
+      <a href="#education">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <button class="kbd-btn" id="openPalette" aria-label="Ouvrir la palette de commandes"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <a href="assets/CV_Chadi_Amestoun.pdf" class="btn btn--small" download data-cursor="PDF">CV ↓</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__status reveal">
+        <span class="pulse"></span>
+        Disponible · Stage ou alternance 2026 · <em>3 semaines / mois en entreprise</em>
+      </div>
+
+      <h1 class="hero__title" aria-label="Chadi Amestoun">
+        <span class="line"><span class="split" data-split>Chadi</span><span class="hero__star">✦</span></span>
+        <span class="line line--indent"><span class="split" data-split>Amestoun</span></span>
+      </h1>
+
+      <div class="hero__grid">
+        <div class="hero__left">
+          <p class="hero__role reveal">
+            Développeur <span class="scramble" id="scramble">Full-Stack</span>
+          </p>
+          <p class="hero__lead reveal">
+            Je conçois des applications web <span class="serif">robustes</span> de l'interface Angular jusqu'à l'API .NET,
+            avec deux expériences en production au <strong>Ministère de la Justice</strong>.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#projects" class="btn btn--primary magnetic" data-cursor="Go">Voir mes projets <span class="arrow">→</span></a>
+            <a href="#contact" class="btn btn--ghost magnetic">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="hero__photo reveal" id="photoCard">
+          <div class="photo">
+            <img src="assets/chadi.jpg" alt="Portrait de Chadi Amestoun" width="900" height="900" />
+            <div class="photo__shine"></div>
+          </div>
+          <div class="photo__tag photo__tag--a">📍 Paris</div>
+          <div class="photo__tag photo__tag--b"><span class="dot"></span> M1 · École IRIS</div>
+          <svg class="photo__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <text><textPath href="#circle">OPEN TO WORK · FULL-STACK · ANGULAR · .NET · LARAVEL · </textPath></text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat reveal"><span class="stat__num" data-count="7">0</span><span class="stat__suf">mois</span><p>d'expérience en stage</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="2">0</span><span class="stat__suf">stages</span><p>Ministère de la Justice</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="7">0</span><span class="stat__suf">projets</span><p>web, desktop, mobile, 3D</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="25">0</span><span class="stat__suf">+</span><p>technos et outils</p></div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Défiler"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Angular</span><i>✦</i><span>.NET / C#</span><i>✦</i><span>Laravel</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Symfony</span><i>✦</i><span>Docker</span><i>✦</i><span>SQL Server</span><i>✦</i><span>Java</span><i>✦</i><span>Django</span><i>✦</i><span>MySQL</span><i>✦</i><span>API REST</span><i>✦</i>
+        <span>Angular</span><i>✦</i><span>.NET / C#</span><i>✦</i><span>Laravel</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Symfony</span><i>✦</i><span>Docker</span><i>✦</i><span>SQL Server</span><i>✦</i><span>Java</span><i>✦</i><span>Django</span><i>✦</i><span>MySQL</span><i>✦</i><span>API REST</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="section__head">
+        <span class="section__index">01</span>
+        <h2 class="section__title reveal">À propos</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="big reveal">
+            Développeur full-stack junior, je transforme des besoins métier en
+            <span class="hl">outils concrets</span> : circuits de validation, gestion des droits,
+            APIs documentées, interfaces <span class="serif">soignées</span>.
+          </p>
+          <p class="reveal">
+            Actuellement en <strong>M1 à l'École IRIS (Paris)</strong> après un <strong>BUT Informatique à l'IUT d'Orsay</strong>,
+            je cherche un <strong>stage ou une alternance</strong> (3 semaines par mois en entreprise) pour continuer à livrer du code utile,
+            dans une équipe exigeante.
+          </p>
+          <ul class="about__traits reveal">
+            <li><span>→</span> Rigueur des environnements publics et sécurisés</li>
+            <li><span>→</span> À l'aise du front (Angular) au back (.NET, Laravel)</li>
+            <li><span>→</span> Esprit d'équipe, forgé sur le terrain (foot en club, kickboxing)</li>
+          </ul>
+        </div>
+
+        <!-- Interactive terminal -->
+        <div class="terminal reveal" id="terminal">
+          <div class="terminal__bar">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="terminal__title">chadi@portfolio: ~</span>
+          </div>
+          <div class="terminal__body" id="termBody">
+            <div class="terminal__out" id="termOut"></div>
+            <form class="terminal__line" id="termForm" autocomplete="off">
+              <span class="prompt">➜ <b>~</b></span>
+              <input id="termInput" type="text" spellcheck="false" aria-label="Commande du terminal" placeholder="tape « help »" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="section__head">
+        <span class="section__index">02</span>
+        <h2 class="section__title reveal">Expérience</h2>
+      </div>
+
+      <div class="xp">
+        <article class="xp__item reveal" data-cursor="2026">
+          <div class="xp__meta">
+            <span class="xp__year">2026</span>
+            <span class="xp__dur">4 mois</span>
+          </div>
+          <div class="xp__body">
+            <p class="xp__org">Ministère de la Justice</p>
+            <h3>Développeur Full-Stack <span>· Stage</span></h3>
+            <p class="xp__desc">Plateforme de <strong>vérification d'identité</strong> : de l'interface jusqu'au déploiement.</p>
+            <ul>
+              <li>Développement de l'interface web en <b>Angular</b>.</li>
+              <li>Participation à l'<b>API REST en .NET (C#)</b>, documentée avec <b>Swagger</b>.</li>
+              <li>Gestion des données avec <b>SQL Server</b>.</li>
+              <li><b>Authentification</b>, contrôle d'accès et déploiement avec <b>Docker</b>.</li>
+            </ul>
+            <div class="tags"><span>Angular</span><span>TypeScript</span><span>.NET</span><span>C#</span><span>SQL Server</span><span>Swagger</span><span>Docker</span></div>
+          </div>
+        </article>
+
+        <article class="xp__item reveal" data-cursor="2025">
+          <div class="xp__meta">
+            <span class="xp__year">2025</span>
+            <span class="xp__dur">3 mois</span>
+          </div>
+          <div class="xp__body">
+            <p class="xp__org">Ministère de la Justice</p>
+            <h3>Développeur Web <span>· Stage</span></h3>
+            <p class="xp__desc">Application de <strong>gestion des ordres de mission</strong>, conçue de bout en bout.</p>
+            <ul>
+              <li>Développement de l'application web avec <b>Laravel</b>.</li>
+              <li>Conception et gestion de la base de données <b>MySQL</b>.</li>
+              <li>Gestion des <b>comptes, rôles et droits d'accès</b>.</li>
+              <li>Mise en place d'un <b>circuit de validation</b> des demandes.</li>
+            </ul>
+            <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>RBAC</span><span>Workflow</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="section__head">
+        <span class="section__index">03</span>
+        <h2 class="section__title reveal">Projets</h2>
+        <div class="filters reveal" id="filters" role="tablist">
+          <button class="active" data-filter="all">Tous</button>
+          <button data-filter="web">Web</button>
+          <button data-filter="app">Desktop / Mobile</button>
+          <button data-filter="game">Jeu</button>
+          <button data-filter="data">Data</button>
+        </div>
+      </div>
+      <div class="bento" id="bento"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills" id="skills">
+      <div class="section__head">
+        <span class="section__index">04</span>
+        <h2 class="section__title reveal">Stack</h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skill-card reveal spot">
+          <div class="skill-card__head"><span class="ico">⌘</span><h3>Front-end</h3></div>
+          <div class="chips">
+            <span>Angular</span><span>TypeScript</span><span>HTML / CSS</span><span>Formulaires réactifs</span>
+            <span>Composants réutilisables</span><span>Intégration d'API REST</span><span>Responsive</span>
+          </div>
+        </div>
+        <div class="skill-card reveal spot">
+          <div class="skill-card__head"><span class="ico">{ }</span><h3>Back-end</h3></div>
+          <div class="chips">
+            <span>.NET / C#</span><span>PHP</span><span>Laravel</span><span>Symfony</span><span>PHP natif</span>
+            <span>Django</span><span>Python</span><span>Strapi</span><span>Java</span><span>API REST</span><span>MVC</span>
+          </div>
+        </div>
+        <div class="skill-card reveal spot">
+          <div class="skill-card__head"><span class="ico">▤</span><h3>Données</h3></div>
+          <div class="chips">
+            <span>SQL</span><span>MySQL</span><span>SQL Server</span><span>phpMyAdmin</span><span>Modélisation</span>
+          </div>
+        </div>
+        <div class="skill-card reveal spot">
+          <div class="skill-card__head"><span class="ico">⚙</span><h3>Outils &amp; DevOps</h3></div>
+          <div class="chips">
+            <span>Git</span><span>GitHub</span><span>GitLab</span><span>Docker</span><span>Docker Compose</span><span>WSL</span>
+            <span>Postman</span><span>Swagger UI</span><span>XAMPP</span><span>IntelliJ IDEA</span><span>Eclipse</span>
+            <span>Figma</span><span>Jira</span><span>WordPress</span><span>Stripe</span>
+          </div>
+        </div>
+      </div>
+      <div class="langs reveal">
+        <div class="lang"><span>Français</span><div class="meter"><i style="--w:100%"></i></div><em>Courant</em></div>
+        <div class="lang"><span>Anglais</span><div class="meter"><i style="--w:60%"></i></div><em>Intermédiaire</em></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education" id="education">
+      <div class="section__head">
+        <span class="section__index">05</span>
+        <h2 class="section__title reveal">Parcours</h2>
+      </div>
+      <div class="edu">
+        <div class="edu__row reveal" data-cursor="Now">
+          <span class="edu__year">En cours</span>
+          <h3>Master 1 <span class="serif">Informatique</span></h3>
+          <span class="edu__school">École IRIS · Paris</span>
+        </div>
+        <div class="edu__row reveal">
+          <span class="edu__year">2023 – 2026</span>
+          <h3>BUT <span class="serif">Informatique</span></h3>
+          <span class="edu__school">IUT d'Orsay · Université Paris-Saclay</span>
+        </div>
+        <div class="edu__row reveal">
+          <span class="edu__year">2022 – 2023</span>
+          <h3>Ingénierie <span class="serif">Info &amp; Réseaux</span></h3>
+          <span class="edu__school">EMSI · Rabat · 1ʳᵉ année</span>
+        </div>
+      </div>
+
+      <div class="passions">
+        <p class="passions__label reveal">En dehors du code</p>
+        <div class="passions__grid">
+          <div class="passion reveal spot"><span class="passion__emoji">⚽</span><h4>Football</h4><p>4 ans en club, dont 2 en compétition.</p></div>
+          <div class="passion reveal spot"><span class="passion__emoji">🥊</span><h4>Kickboxing</h4><p>Pratique régulière : discipline et mental.</p></div>
+          <div class="passion reveal spot"><span class="passion__emoji">🌊</span><h4>Natation</h4><p>Nage en eau libre, jusqu'à 2 km en mer.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <p class="contact__kicker reveal">Une place dans votre équipe ?</p>
+      <h2 class="contact__title">
+        <span class="line"><span class="split" data-split>Travaillons</span></span>
+        <span class="line"><span class="split serif" data-split>ensemble.</span></span>
+      </h2>
+      <button class="contact__mail magnetic" id="copyMail" data-cursor="Copier">
+        <span id="mailText">amestoun123@gmail.com</span>
+        <span class="contact__copy" id="copyState">Copier</span>
+      </button>
+      <div class="contact__links reveal">
+        <a href="mailto:amestoun123@gmail.com" class="clink" data-cursor="Mail"><span>Email</span><i>↗</i></a>
+        <a href="https://www.linkedin.com/in/chadi-amestoun/" target="_blank" rel="noopener" class="clink" data-cursor="LinkedIn"><span>LinkedIn</span><i>↗</i></a>
+        <a href="https://github.com/camesto" target="_blank" rel="noopener" class="clink" data-cursor="GitHub"><span>GitHub</span><i>↗</i></a>
+        <a href="tel:+33744705745" class="clink" data-cursor="Appeler"><span>07 44 70 57 45</span><i>↗</i></a>
+        <a href="assets/CV_Chadi_Amestoun.pdf" download class="clink" data-cursor="PDF"><span>Télécharger le CV</span><i>↓</i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Chadi Amestoun</span>
+    <span class="footer__mid">Conçu &amp; codé à la main · HTML, CSS, JS vanilla</span>
+    <span>Paris · <span id="clock">--:--</span></span>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Fermer">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette__backdrop" data-pclose></div>
+    <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Palette de commandes">
+      <input id="paletteInput" type="text" placeholder="Aller à… (projets, contact, CV)" autocomplete="off" spellcheck="false" />
+      <ul id="paletteList"></ul>
+      <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span><span><kbd>Esc</kbd> fermer</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
 </body>
 </html>
